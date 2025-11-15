@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hábitos Atómicos</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8cbc;
+            --accent-color: #ff7e5f;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 140px);
+        }
+
+        .section {
+            display: none;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .habit-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .habit-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .habit-card.pending {
+            border-left-color: var(--warning-color);
+        }
+
+        .habit-card.completed {
+            border-left-color: var(--success-color);
+        }
+
+        .habit-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 1rem;
+        }
+
+        .calendar-day {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            padding: 10px;
+            min-height: 80px;
+            position: relative;
+        }
+
+        .calendar-day.has-habits {
+            background-color: #e8f4fd;
+        }
+
+        .calendar-day.today {
+            background-color: #fff3cd;
+            border-color: var(--warning-color);
+        }
+
+        .calendar-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 5px;
+        }
+
+        .calendar-header div {
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 0.5rem 0;
+        }
+
+        .achievement {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .achievement-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+            color: var(--accent-color);
+        }
+
+        .notification-settings {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .notification-status {
+            padding: 10px;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .notification-status.granted {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .notification-status.denied {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .notification-status.default {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+                margin-top: 1rem;
+            }
+
+            nav li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .habit-list, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar {
+                grid-template-columns: repeat(7, 1fr);
+                font-size: 0.8rem;
+            }
+
+            .calendar-day {
+                min-height: 60px;
+                padding: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Hábitos Atómicos</div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="#crear" class="nav-link active">Crear Hábito</a></li>
+                        <li><a href="#pendientes" class="nav-link">Hábitos Pendientes</a></li>
+                        <li><a href="#completados" class="nav-link">Hábitos Completados</a></li>
+                        <li><a href="#calendario" class="nav-link">Calendario</a></li>
+                        <li><a href="#estadisticas" class="nav-link">Estadísticas</a></li>
+                        <li><a href="#notificaciones" class="nav-link">Notificaciones</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Sección Crear Hábito -->
+        <section id="crear" class="section active">
+            <h2>Crear Nuevo Hábito</h2>
+            <form id="habit-form">
+                <div class="form-group">
+                    <label for="habit-name">Nombre del Hábito</label>
+                    <input type="text" id="habit-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="habit-time">Hora de Recordatorio</label>
+                    <input type="time" id="habit-time" required>
+                </div>
+                <div class="form-group">
+                    <label for="habit-frequency">Frecuencia</label>
+                    <select id="habit-frequency" required>
+                        <option value="una_vez">Una vez</option>
+                        <option value="diario">Diario</option>
+                        <option value="semanal">Semanal</option>
+                        <option value="mensual">Mensual</option>
+                    </select>
+                </div>
+                <div class="form-group" id="weekdays-container" style="display: none;">
+                    <label>Días de la semana</label>
+                    <div>
+                        <input type="checkbox" id="monday" value="lunes">
+                        <label for="monday">Lunes</label>
+                        <input type="checkbox" id="tuesday" value="martes">
+                        <label for="tuesday">Martes</label>
+                        <input type="checkbox" id="wednesday" value="miercoles">
+                        <label for="wednesday">Miércoles</label>
+                        <input type="checkbox" id="thursday" value="jueves">
+                        <label for="thursday">Jueves</label>
+                        <input type="checkbox" id="friday" value="viernes">
+                        <label for="friday">Viernes</label>
+                        <input type="checkbox" id="saturday" value="sabado">
+                        <label for="saturday">Sábado</label>
+                        <input type="checkbox" id="sunday" value="domingo">
+                        <label for="sunday">Domingo</label>
+                    </div>
+                </div>
+                <div class="form-group" id="monthday-container" style="display: none;">
+                    <label for="month-day">Día del mes</label>
+                    <input type="number" id="month-day" min="1" max="31">
+                </div>
+                <button type="submit">Crear Hábito</button>
+            </form>
+        </section>
+
+        <!-- Sección Hábitos Pendientes -->
+        <section id="pendientes" class="section">
+            <h2>Hábitos Pendientes</h2>
+            <div id="pending-habits" class="habit-list">
+                <!-- Los hábitos pendientes se cargarán aquí -->
+            </div>
+        </section>
+
+        <!-- Sección Hábitos Completados -->
+        <section id="completados" class="section">
+            <h2>Hábitos Completados</h2>
+            <div id="completed-habits" class="habit-list">
+                <!-- Los hábitos completados se cargarán aquí -->
+            </div>
+        </section>
+
+        <!-- Sección Calendario -->
+        <section id="calendario" class="section">
+            <h2>Calendario de Hábitos</h2>
+            <div class="calendar-header">
+                <div>Dom</div>
+                <div>Lun</div>
+                <div>Mar</div>
+                <div>Mié</div>
+                <div>Jue</div>
+                <div>Vie</div>
+                <div>Sáb</div>
+            </div>
+            <div id="calendar" class="calendar">
+                <!-- El calendario se generará aquí -->
+            </div>
+        </section>
+
+        <!-- Sección Estadísticas y Logros -->
+        <section id="estadisticas" class="section">
+            <h2>Estadísticas y Logros</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Hábitos Totales</h3>
+                    <div class="stat-value" id="total-habits">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Hábitos Completados</h3>
+                    <div class="stat-value" id="completed-count">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Tasa de Éxito</h3>
+                    <div class="stat-value" id="success-rate">0%</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Racha Actual</h3>
+                    <div class="stat-value" id="current-streak">0 días</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Logros</h3>
+            <div id="achievements-list">
+                <!-- Los logros se cargarán aquí -->
+            </div>
+        </section>
+
+        <!-- Sección Notificaciones -->
+        <section id="notificaciones" class="section">
+            <h2>Configuración de Notificaciones</h2>
+            <div class="notification-settings">
+                <div id="notification-status" class="notification-status default">
+                    Estado de notificaciones: Sin permiso
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="enable-notifications">
+                        Activar notificaciones
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="notification-time">Hora de notificación diaria</label>
+                    <input type="time" id="notification-time" value="09:00">
+                </div>
+                <button id="request-permission">Solicitar Permiso para Notificaciones</button>
+                <button id="test-notification" style="margin-left: 10px;">Probar Notificación</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Hábitos Atómicos - Desarrollado para mejorar tu vida un hábito a la vez</p>
+        </div>
+    </footer>
+
+    <script>
+        // Modelo de datos
+        let habits = JSON.parse(localStorage.getItem('habits')) || [];
+        let notificationsEnabled = localStorage.getItem('notificationsEnabled') === 'true';
+        let notificationTime = localStorage.getItem('notificationTime') || '09:00';
+
+        // Elementos del DOM
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const habitForm = document.getElementById('habit-form');
+        const habitFrequency = document.getElementById('habit-frequency');
+        const weekdaysContainer = document.getElementById('weekdays-container');
+        const monthdayContainer = document.getElementById('monthday-container');
+        const pendingHabitsContainer = document.getElementById('pending-habits');
+        const completedHabitsContainer = document.getElementById('completed-habits');
+        const calendar = document.getElementById('calendar');
+        const enableNotifications = document.getElementById('enable-notifications');
+        const notificationTimeInput = document.getElementById('notification-time');
+        const requestPermissionBtn = document.getElementById('request-permission');
+        const testNotificationBtn = document.getElementById('test-notification');
+        const notificationStatus = document.getElementById('notification-status');
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar navegación
+            setupNavigation();
+            
+            // Configurar formulario de hábitos
+            setupHabitForm();
+            
+            // Cargar hábitos
+            loadHabits();
+            
+            // Configurar notificaciones
+            setupNotifications();
+            
+            // Configurar menú móvil
+            setupMobileMenu();
+            
+            // Actualizar estadísticas
+            updateStats();
+            
+            // Registrar service worker para notificaciones push
+            registerServiceWorker();
+        });
+
+        // Configuración de navegación
+        function setupNavigation() {
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    
+                    // Actualizar navegación activa
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostrar sección correspondiente
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        }
+                    });
+                    
+                    // Si es la sección de calendario, generarlo
+                    if (targetId === 'calendario') {
+                        generateCalendar();
+                    }
+                });
+            });
+        }
+
+        // Configuración del formulario de hábitos
+        function setupHabitForm() {
+            // Mostrar/ocultar opciones según frecuencia
+            habitFrequency.addEventListener('change', function() {
+                const frequency = this.value;
+                weekdaysContainer.style.display = frequency === 'semanal' ? 'block' : 'none';
+                monthdayContainer.style.display = frequency === 'mensual' ? 'block' : 'none';
+            });
+
+            // Envío del formulario
+            habitForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('habit-name').value;
+                const time = document.getElementById('habit-time').value;
+                const frequency = document.getElementById('habit-frequency').value;
+                
+                let frequencyDetails = {};
+                
+                if (frequency === 'semanal') {
+                    const selectedDays = [];
+                    document.querySelectorAll('#weekdays-container input:checked').forEach(checkbox => {
+                        selectedDays.push(checkbox.value);
+                    });
+                    frequencyDetails = { type: 'semanal', days: selectedDays };
+                } else if (frequency === 'mensual') {
+                    const day = document.getElementById('month-day').value;
+                    frequencyDetails = { type: 'mensual', day: parseInt(day) };
+                } else {
+                    frequencyDetails = { type: frequency };
+                }
+                
+                const newHabit = {
+                    id: Date.now(),
+                    name,
+                    time,
+                    frequency: frequencyDetails,
+                    completed: false,
+                    createdAt: new Date().toISOString(),
+                    completions: []
+                };
+                
+                habits.push(newHabit);
+                saveHabits();
+                loadHabits();
+                updateStats();
+                
+                // Programar notificaciones para el nuevo hábito
+                scheduleHabitNotifications(newHabit);
+                
+                // Reiniciar formulario
+                habitForm.reset();
+                weekdaysContainer.style.display = 'none';
+                monthdayContainer.style.display = 'none';
+                
+                alert('¡Hábito creado exitosamente!');
+            });
+        }
+
+        // Cargar y mostrar hábitos
+        function loadHabits() {
+            // Limpiar contenedores
+            pendingHabitsContainer.innerHTML = '';
+            completedHabitsContainer.innerHTML = '';
+            
+            // Separar hábitos pendientes y completados
+            const pendingHabits = habits.filter(habit => !habit.completed);
+            const completedHabits = habits.filter(habit => habit.completed);
+            
+            // Mostrar hábitos pendientes
+            pendingHabits.forEach(habit => {
+                const habitCard = createHabitCard(habit);
+                pendingHabitsContainer.appendChild(habitCard);
+            });
+            
+            // Mostrar hábitos completados
+            completedHabits.forEach(habit => {
+                const habitCard = createHabitCard(habit);
+                completedHabitsContainer.appendChild(habitCard);
+            });
+            
+            // Si no hay hábitos, mostrar mensaje
+            if (pendingHabits.length === 0) {
+                pendingHabitsContainer.innerHTML = '<p>No hay hábitos pendientes. ¡Crea uno nuevo!</p>';
+            }
+            
+            if (completedHabits.length === 0) {
+                completedHabitsContainer.innerHTML = '<p>No hay hábitos completados todavía.</p>';
+            }
+        }
+
+        // Crear tarjeta de hábito
+        function createHabitCard(habit) {
+            const card = document.createElement('div');
+            card.className = `habit-card ${habit.completed ? 'completed' : 'pending'}`;
+            
+            let frequencyText = '';
+            if (habit.frequency.type === 'una_vez') {
+                frequencyText = 'Una vez';
+            } else if (habit.frequency.type === 'diario') {
+                frequencyText = 'Diario';
+            } else if (habit.frequency.type === 'semanal') {
+                frequencyText = `Semanal (${habit.frequency.days.join(', ')})`;
+            } else if (habit.frequency.type === 'mensual') {
+                frequencyText = `Mensual (día ${habit.frequency.day})`;
+            }
+            
+            card.innerHTML = `
+                <h3>${habit.name}</h3>
+                <p><strong>Hora:</strong> ${habit.time}</p>
+                <p><strong>Frecuencia:</strong> ${frequencyText}</p>
+                <div class="habit-actions">
+                    ${!habit.completed ? 
+                        `<button class="btn-success complete-habit" data-id="${habit.id}">Completar</button>` : 
+                        `<button class="btn-danger undo-complete" data-id="${habit.id}">Deshacer</button>`
+                    }
+                    <button class="edit-habit" data-id="${habit.id}">Editar</button>
+                    <button class="btn-danger delete-habit" data-id="${habit.id}">Eliminar</button>
+                </div>
+            `;
+            
+            // Agregar event listeners a los botones
+            const completeBtn = card.querySelector('.complete-habit');
+            const undoBtn = card.querySelector('.undo-complete');
+            const editBtn = card.querySelector('.edit-habit');
+            const deleteBtn = card.querySelector('.delete-habit');
+            
+            if (completeBtn) {
+                completeBtn.addEventListener('click', function() {
+                    completeHabit(habit.id);
+                });
+            }
+            
+            if (undoBtn) {
+                undoBtn.addEventListener('click', function() {
+                    undoCompleteHabit(habit.id);
+                });
+            }
+            
+            if (editBtn) {
+                editBtn.addEventListener('click', function() {
+                    editHabit(habit.id);
+                });
+            }
+            
+            if (deleteBtn) {
+                deleteBtn.addEventListener('click', function() {
+                    if (confirm('¿Estás seguro de que quieres eliminar este hábito?')) {
+                        deleteHabit(habit.id);
+                    }
+                });
+            }
+            
+            return card;
+        }
+
+        // Completar hábito
+        function completeHabit(id) {
+            const habit = habits.find(h => h.id === id);
+            if (habit) {
+                habit.completed = true;
+                habit.completions.push(new Date().toISOString());
+                saveHabits();
+                loadHabits();
+                updateStats();
+            }
+        }
+
+        // Deshacer completado de hábito
+        function undoCompleteHabit(id) {
+            const habit = habits.find(h => h.id === id);
+            if (habit) {
+                habit.completed = false;
+                habit.completions.pop();
+                saveHabits();
+                loadHabits();
+                updateStats();
+            }
+        }
+
+        // Editar hábito (simplificado para este ejemplo)
+        function editHabit(id) {
+            const habit = habits.find(h => h.id === id);
+            if (habit) {
+                // En una implementación real, mostraríamos un formulario de edición
+                const newName = prompt('Nuevo nombre del hábito:', habit.name);
+                if (newName) {
+                    habit.name = newName;
+                    saveHabits();
+                    loadHabits();
+                }
+            }
+        }
+
+        // Eliminar hábito
+        function deleteHabit(id) {
+            habits = habits.filter(h => h.id !== id);
+            saveHabits();
+            loadHabits();
+            updateStats();
+        }
+
+        // Generar calendario
+        function generateCalendar() {
+            calendar.innerHTML = '';
+            
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = today.getMonth();
+            
+            // Primer día del mes
+            const firstDay = new Date(year, month, 1);
+            // Último día del mes
+            const lastDay = new Date(year, month + 1, 0);
+            
+            // Días del mes anterior para completar la primera semana
+            const prevMonthLastDay = new Date(year, month, 0).getDate();
+            const firstDayOfWeek = firstDay.getDay();
+            
+            // Generar días del mes anterior
+            for (let i = firstDayOfWeek - 1; i >= 0; i--) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = prevMonthLastDay - i;
+                calendar.appendChild(dayElement);
+            }
+            
+            // Generar días del mes actual
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                
+                // Verificar si es hoy
+                const currentDate = new Date(year, month, day);
+                if (currentDate.toDateString() === today.toDateString()) {
+                    dayElement.classList.add('today');
+                }
+                
+                // Verificar si hay hábitos para este día
+                const hasHabits = checkHabitsForDate(currentDate);
+                if (hasHabits) {
+                    dayElement.classList.add('has-habits');
+                }
+                
+                dayElement.textContent = day;
+                calendar.appendChild(dayElement);
+            }
+            
+            // Completar con días del próximo mes si es necesario
+            const totalCells = 42; // 6 semanas * 7 días
+            const remainingCells = totalCells - calendar.children.length;
+            
+            for (let day = 1; day <= remainingCells; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = day;
+                calendar.appendChild(dayElement);
+            }
+        }
+
+        // Verificar si hay hábitos para una fecha específica
+        function checkHabitsForDate(date) {
+            const dayOfWeek = date.getDay();
+            const dayOfMonth = date.getDate();
+            const dateString = date.toISOString().split('T')[0];
+            
+            return habits.some(habit => {
+                if (habit.completed && habit.completions.some(completion => 
+                    completion.startsWith(dateString))) {
+                    return true;
+                }
+                
+                if (!habit.completed) {
+                    if (habit.frequency.type === 'diario') {
+                        return true;
+                    } else if (habit.frequency.type === 'semanal') {
+                        const weekdays = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+                        const todayWeekday = weekdays[dayOfWeek];
+                        return habit.frequency.days.includes(todayWeekday);
+                    } else if (habit.frequency.type === 'mensual') {
+                        return habit.frequency.day === dayOfMonth;
+                    }
+                }
+                
+                return false;
+            });
+        }
+
+        // Actualizar estadísticas
+        function updateStats() {
+            const totalHabits = habits.length;
+            const completedCount = habits.filter(h => h.completed).length;
+            const successRate = totalHabits > 0 ? Math.round((completedCount / totalHabits) * 100) : 0;
+            
+            // Calcular racha actual (días consecutivos con al menos un hábito completado)
+            let currentStreak = 0;
+            const today = new Date();
+            let checkDate = new Date(today);
+            
+            while (true) {
+                const dateString = checkDate.toISOString().split('T')[0];
+                const hasCompletion = habits.some(habit => 
+                    habit.completions.some(completion => 
+                        completion.startsWith(dateString)
+                    )
+                );
+                
+                if (hasCompletion) {
+                    currentStreak++;
+                    checkDate.setDate(checkDate.getDate() - 1);
+                } else {
+                    break;
+                }
+            }
+            
+            // Actualizar DOM
+            document.getElementById('total-habits').textContent = totalHabits;
+            document.getElementById('completed-count').textContent = completedCount;
+            document.getElementById('success-rate').textContent = `${successRate}%`;
+            document.getElementById('current-streak').textContent = `${currentStreak} días`;
+            
+            // Actualizar logros
+            updateAchievements(totalHabits, completedCount, currentStreak);
+        }
+
+        // Actualizar logros
+        function updateAchievements(totalHabits, completedCount, currentStreak) {
+            const achievementsList = document.getElementById('achievements-list');
+            achievementsList.innerHTML = '';
+            
+            const achievements = [
+                {
+                    id: 'first_habit',
+                    title: 'Primer Hábito',
+                    description: 'Creaste tu primer hábito',
+                    icon: '⭐',
+                    unlocked: totalHabits >= 1
+                },
+                {
+                    id: 'five_habits',
+                    title: 'Multiplicador de Hábitos',
+                    description: 'Creaste 5 hábitos',
+                    icon: '🏆',
+                    unlocked: totalHabits >= 5
+                },
+                {
+                    id: 'first_completion',
+                    title: 'Primer Éxito',
+                    description: 'Completaste tu primer hábito',
+                    icon: '✅',
+                    unlocked: completedCount >= 1
+                },
+                {
+                    id: 'five_completions',
+                    title: 'En Marcha',
+                    description: 'Completaste 5 hábitos',
+                    icon: '🔥',
+                    unlocked: completedCount >= 5
+                },
+                {
+                    id: 'seven_day_streak',
+                    title: 'Semana de Éxito',
+                    description: 'Mantuviste una racha de 7 días',
+                    icon: '📅',
+                    unlocked: currentStreak >= 7
+                },
+                {
+                    id: 'thirty_day_streak',
+                    title: 'Mes de Disciplina',
+                    description: 'Mantuviste una racha de 30 días',
+                    icon: '💪',
+                    unlocked: currentStreak >= 30
+                },
+                {
+                    id: 'perfect_week',
+                    title: 'Semana Perfecta',
+                    description: 'Completaste todos tus hábitos por una semana',
+                    icon: '🌟',
+                    unlocked: completedCount >= totalHabits * 7 && totalHabits > 0
+                }
+            ];
+            
+            achievements.forEach(achievement => {
+                if (achievement.unlocked) {
+                    const achievementElement = document.createElement('div');
+                    achievementElement.className = 'achievement';
+                    achievementElement.innerHTML = `
+                        <div class="achievement-icon">${achievement.icon}</div>
+                        <div>
+                            <h4>${achievement.title}</h4>
+                            <p>${achievement.description}</p>
+                        </div>
+                    `;
+                    achievementsList.appendChild(achievementElement);
+                }
+            });
+            
+            if (achievementsList.children.length === 0) {
+                achievementsList.innerHTML = '<p>Aún no has desbloqueado logros. ¡Sigue trabajando en tus hábitos!</p>';
+            }
+        }
+
+        // Configuración de notificaciones
+        function setupNotifications() {
+            // Cargar configuración guardada
+            enableNotifications.checked = notificationsEnabled;
+            notificationTimeInput.value = notificationTime;
+            
+            // Actualizar estado de notificaciones
+            updateNotificationStatus();
+            
+            // Actualizar configuración cuando cambie
+            enableNotifications.addEventListener('change', function() {
+                notificationsEnabled = this.checked;
+                localStorage.setItem('notificationsEnabled', notificationsEnabled);
+                
+                if (notificationsEnabled && Notification.permission === 'default') {
+                    requestNotificationPermission();
+                } else if (notificationsEnabled && Notification.permission === 'granted') {
+                    scheduleAllHabitNotifications();
+                }
+            });
+            
+            notificationTimeInput.addEventListener('change', function() {
+                notificationTime = this.value;
+                localStorage.setItem('notificationTime', notificationTime);
+                
+                if (notificationsEnabled && Notification.permission === 'granted') {
+                    scheduleAllHabitNotifications();
+                }
+            });
+            
+            // Botón para solicitar permiso
+            requestPermissionBtn.addEventListener('click', requestNotificationPermission);
+            
+            // Botón para probar notificación
+            testNotificationBtn.addEventListener('click', function() {
+                if (Notification.permission === 'granted') {
+                    showNotification('Prueba de notificación', '¡Las notificaciones están funcionando correctamente!');
+                } else {
+                    alert('Primero necesitas conceder permiso para las notificaciones.');
+                }
+            });
+            
+            // Programar notificaciones si están activas
+            if (notificationsEnabled && Notification.permission === 'granted') {
+                scheduleAllHabitNotifications();
+            }
+        }
+
+        // Actualizar estado de notificaciones
+        function updateNotificationStatus() {
+            let statusText = '';
+            let statusClass = '';
+            
+            switch (Notification.permission) {
+                case 'granted':
+                    statusText = 'Estado de notificaciones: Permiso concedido';
+                    statusClass = 'granted';
+                    break;
+                case 'denied':
+                    statusText = 'Estado de notificaciones: Permiso denegado';
+                    statusClass = 'denied';
+                    break;
+                default:
+                    statusText = 'Estado de notificaciones: Sin permiso';
+                    statusClass = 'default';
+                    break;
+            }
+            
+            notificationStatus.textContent = statusText;
+            notificationStatus.className = `notification-status ${statusClass}`;
+        }
+
+        // Solicitar permiso para notificaciones
+        function requestNotificationPermission() {
+            if ('Notification' in window) {
+                Notification.requestPermission().then(permission => {
+                    updateNotificationStatus();
+                    
+                    if (permission === 'granted') {
+                        enableNotifications.checked = true;
+                        notificationsEnabled = true;
+                        localStorage.setItem('notificationsEnabled', true);
+                        
+                        // Programar notificaciones para todos los hábitos
+                        scheduleAllHabitNotifications();
+                        
+                        alert('Permiso para notificaciones concedido. Las notificaciones funcionarán incluso cuando la página esté cerrada.');
+                    } else {
+                        enableNotifications.checked = false;
+                        notificationsEnabled = false;
+                        localStorage.setItem('notificationsEnabled', false);
+                        alert('Permiso para notificaciones denegado. No podrás recibir recordatorios de tus hábitos.');
+                    }
+                });
+            } else {
+                alert('Tu navegador no soporta notificaciones.');
+            }
+        }
+
+        // Registrar Service Worker para notificaciones push
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js').then(registration => {
+                    console.log('Service Worker registrado con éxito:', registration);
+                }).catch(error => {
+                    console.log('Error al registrar el Service Worker:', error);
+                });
+            }
+        }
+
+        // Programar notificaciones para todos los hábitos
+        function scheduleAllHabitNotifications() {
+            if (!notificationsEnabled || Notification.permission !== 'granted') {
+                return;
+            }
+            
+            // Limpiar notificaciones existentes
+            if ('serviceWorker' in navigator && navigator.serviceWorker.ready) {
+                navigator.serviceWorker.ready.then(registration => {
+                    registration.getNotifications().then(notifications => {
+                        notifications.forEach(notification => {
+                            notification.close();
+                        });
+                    });
+                });
+            }
+            
+            // Programar notificaciones para cada hábito
+            habits.forEach(habit => {
+                if (!habit.completed) {
+                    scheduleHabitNotifications(habit);
+                }
+            });
+        }
+
+        // Programar notificaciones para un hábito específico
+        function scheduleHabitNotifications(habit) {
+            if (!notificationsEnabled || Notification.permission !== 'granted') {
+                return;
+            }
+            
+            const [hours, minutes] = habit.time.split(':').map(Number);
+            
+            if (habit.frequency.type === 'diario') {
+                // Programar notificación diaria
+                scheduleDailyNotification(habit, hours, minutes);
+            } else if (habit.frequency.type === 'semanal') {
+                // Programar notificación semanal para los días especificados
+                habit.frequency.days.forEach(day => {
+                    scheduleWeeklyNotification(habit, day, hours, minutes);
+                });
+            } else if (habit.frequency.type === 'mensual') {
+                // Programar notificación mensual para el día especificado
+                scheduleMonthlyNotification(habit, habit.frequency.day, hours, minutes);
+            } else if (habit.frequency.type === 'una_vez') {
+                // Programar notificación para una fecha específica
+                const habitDate = new Date(habit.createdAt);
+                scheduleOneTimeNotification(habit, habitDate, hours, minutes);
+            }
+        }
+
+        // Programar notificación diaria
+        function scheduleDailyNotification(habit, hours, minutes) {
+            const now = new Date();
+            const notificationTime = new Date();
+            notificationTime.setHours(hours, minutes, 0, 0);
+            
+            // Si ya pasó la hora de hoy, programar para mañana
+            if (notificationTime < now) {
+                notificationTime.setDate(notificationTime.getDate() + 1);
+            }
+            
+            const timeUntilNotification = notificationTime.getTime() - now.getTime();
+            
+            setTimeout(() => {
+                showNotification('Recordatorio de hábito', `Es hora de: ${habit.name}`);
+                
+                // Programar la próxima notificación para mañana
+                scheduleDailyNotification(habit, hours, minutes);
+            }, timeUntilNotification);
+        }
+
+        // Programar notificación semanal
+        function scheduleWeeklyNotification(habit, day, hours, minutes) {
+            const days = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+            const targetDayIndex = days.indexOf(day);
+            
+            const now = new Date();
+            const notificationTime = new Date();
+            notificationTime.setHours(hours, minutes, 0, 0);
+            
+            // Encontrar el próximo día de la semana objetivo
+            const currentDay = now.getDay();
+            let daysUntilTarget = targetDayIndex - currentDay;
+            
+            if (daysUntilTarget < 0 || (daysUntilTarget === 0 && notificationTime < now)) {
+                daysUntilTarget += 7;
+            }
+            
+            notificationTime.setDate(now.getDate() + daysUntilTarget);
+            
+            const timeUntilNotification = notificationTime.getTime() - now.getTime();
+            
+            setTimeout(() => {
+                showNotification('Recordatorio de hábito', `Es hora de: ${habit.name}`);
+                
+                // Programar la próxima notificación para la próxima semana
+                scheduleWeeklyNotification(habit, day, hours, minutes);
+            }, timeUntilNotification);
+        }
+
+        // Programar notificación mensual
+        function scheduleMonthlyNotification(habit, day, hours, minutes) {
+            const now = new Date();
+            const notificationTime = new Date();
+            notificationTime.setHours(hours, minutes, 0, 0);
+            notificationTime.setDate(day);
+            
+            // Si ya pasó este mes, programar para el próximo mes
+            if (notificationTime < now) {
+                notificationTime.setMonth(notificationTime.getMonth() + 1);
+            }
+            
+            const timeUntilNotification = notificationTime.getTime() - now.getTime();
+            
+            setTimeout(() => {
+                showNotification('Recordatorio de hábito', `Es hora de: ${habit.name}`);
+                
+                // Programar la próxima notificación para el próximo mes
+                scheduleMonthlyNotification(habit, day, hours, minutes);
+            }, timeUntilNotification);
+        }
+
+        // Programar notificación única
+        function scheduleOneTimeNotification(habit, date, hours, minutes) {
+            const notificationTime = new Date(date);
+            notificationTime.setHours(hours, minutes, 0, 0);
+            
+            const now = new Date();
+            const timeUntilNotification = notificationTime.getTime() - now.getTime();
+            
+            // Solo programar si la fecha es en el futuro
+            if (timeUntilNotification > 0) {
+                setTimeout(() => {
+                    showNotification('Recordatorio de hábito', `Es hora de: ${habit.name}`);
+                }, timeUntilNotification);
+            }
+        }
+
+        // Mostrar notificación
+        function showNotification(title, body) {
+            if (Notification.permission === 'granted') {
+                new Notification(title, {
+                    body: body,
+                    icon: '/icon-192x192.png', // Reemplaza con la ruta a tu icono
+                    tag: 'habit-reminder'
+                });
+            }
+        }
+
+        // Configuración del menú móvil
+        function setupMobileMenu() {
+            mobileMenuBtn.addEventListener('click', function() {
+                nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // Cerrar menú al hacer clic en un enlace
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        nav.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Ajustar menú al cambiar tamaño de ventana
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    nav.style.display = '';
+                } else {
+                    nav.style.display = 'none';
+                }
+            });
+        }
+
+        // Guardar hábitos en localStorage
+        function saveHabits() {
+            localStorage.setItem('habits', JSON.stringify(habits));
+        }
+    </script>
+</body>
+</html>
